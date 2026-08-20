@@ -1,0 +1,10 @@
+<view class="privacy-mask" wx:if="{{show}}">
+  <view class="privacy-panel">
+    <view class="privacy-title">🔒 隐私保护提示</view>
+    <view class="privacy-desc">为提供头像、昵称等个性化功能，我们需要收集你的相关信息，仅用于展示与测试记录，不会用于其他用途。详见《隐私政策》《用户协议》。</view>
+    <view class="privacy-btns">
+      <button class="privacy-btn cancel" bindtap="onDisagree">不同意</button>
+      <button class="privacy-btn ok" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="onAgree">同意</button>
+    </view>
+  </view>
+</view>

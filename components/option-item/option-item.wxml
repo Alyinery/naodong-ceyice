@@ -1,0 +1,5 @@
+<view class="option {{disabled ? 'option-disabled' : ''}}" hover-class="option-press" bindtap="onTap">
+  <view class="option-badge" style="background: {{badgeBg}}; color: {{badgeColor}}">{{letter}}</view>
+  <view class="option-text">{{text}}</view>
+  <view class="option-arrow">›</view>
+</view>

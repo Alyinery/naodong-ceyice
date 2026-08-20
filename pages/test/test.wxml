@@ -1,0 +1,92 @@
+<view class="page" wx:if="{{!loading && test}}">
+  <!-- ============ 简介页 ============ -->
+  <view class="intro" wx:if="{{phase === 'intro'}}">
+    <view class="intro-hero anim-pop">
+      <view class="intro-deco deco-1 anim-floaty">☁️</view>
+      <view class="intro-deco deco-2 anim-floaty">🌸</view>
+      <view class="intro-blob" style="background: {{test.color}}">
+        <text class="intro-emoji anim-bounce">{{test.emoji}}</text>
+      </view>
+    </view>
+    <view class="intro-card card anim-slide-up">
+      <view class="intro-title">{{test.title}}</view>
+      <view class="intro-desc">{{test.intro}}</view>
+      <view class="intro-meta">
+        <text class="meta-chip chip-pink">{{test.tapOnly ? pickTotal + ' 轮手速测试' : pickTotal + ' 道题（随机抽题）'}}</text>
+        <text class="meta-chip chip-blue">{{isDouble ? '👥 双人配对玩法' : '🎮 单人测试'}}</text>
+      </view>
+      <view class="intro-pair" wx:if="{{isDouble && mode === 'b' && pairId}}">
+        好友配对码：<text class="intro-pair-code">{{pairId}}</text>
+      </view>
+
+      <button class="btn-primary intro-btn" hover-class="btn-press" bindtap="onStart">开始测试 🚀</button>
+      <view class="pair-entry-link" wx:if="{{isDouble && mode === 'a' && !pairId}}" bindtap="onPairMode">🔗 有好友配对码？点这里输入 ›</view>
+      <view class="disclaimer">{{test.disclaimer}}</view>
+    </view>
+  </view>
+
+  <!-- ============ 双人配对码输入 ============ -->
+  <view class="intro" wx:elif="{{phase === 'pair-input'}}">
+    <view class="intro-card card anim-pop">
+      <view class="intro-title">🔗 输入配对码</view>
+      <view class="intro-desc">好友测完会得到一个 6 位配对码，输入后开始配对测试</view>
+      <input
+        class="pair-input"
+        placeholder="例如 ABC123"
+        placeholder-class="pair-input-ph"
+        maxlength="6"
+        value="{{inputPair}}"
+        bindinput="onPairInput"
+      />
+      <view class="pair-input-tip">仅支持 6 位大写字母或数字，输入后自动校验</view>
+      <button class="btn-primary intro-btn" hover-class="btn-press" bindtap="onPairSubmit" disabled="{{verifying}}">
+        {{verifying ? '校验中…' : '开始配对测试 🎯'}}
+      </button>
+      <view class="pair-back" bindtap="onPairBack">‹ 返回上一步</view>
+      <view class="disclaimer">{{test.disclaimer}}</view>
+    </view>
+  </view>
+
+  <!-- ============ 答题页 ============ -->
+  <view class="quiz" wx:elif="{{phase === 'question'}}">
+    <view class="quiz-top">
+      <view class="quiz-progress">
+        <view class="quiz-progress-bar" style="width: {{progress}}%; background: {{test.color}}"></view>
+      </view>
+      <view class="quiz-count chip">{{qIndex + 1}}/{{total}}</view>
+    </view>
+
+    <view class="quiz-card card anim-pop">
+      <view class="quiz-text">{{question.text}}</view>
+      <view class="quiz-hint" wx:if="{{question.hint}}">💡 {{question.hint}}</view>
+
+      <!-- 计时抢红包 -->
+      <block wx:if="{{question.type === 'tap'}}">
+        <view class="tap-zone tap-{{tapState}} {{tapGone ? 'tap-gone' : ''}}" hover-class="tap-press" bindtap="onTapPress">
+          <text wx:if="{{tapState === 'waiting'}}">🧧 红包准备中…</text>
+          <text wx:elif="{{tapState === 'armed'}}">🎉 抢！</text>
+          <text wx:elif="{{tapState === 'result'}}">{{tapFeedback}}</text>
+        </view>
+      </block>
+
+      <!-- 普通选择题 -->
+      <block wx:else>
+        <view class="option-list">
+          <option-item
+            wx:for="{{question.options}}"
+            wx:key="index"
+            text="{{item.text}}"
+            index="{{index}}"
+            disabled="{{answering}}"
+            bindtap="onChoiceTap"
+          />
+        </view>
+      </block>
+    </view>
+
+    <view class="quiz-foot">
+      <view class="quiz-prev" wx:if="{{qIndex > 0 && !test.tapOnly}}" hover-class="btn-press" bindtap="onPrevQuestion">‹ 上一题</view>
+      <view class="quiz-foot-tip">🧸 {{test.disclaimer}}</view>
+    </view>
+  </view>
+</view>

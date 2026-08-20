@@ -1,0 +1,12 @@
+.rc-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 28rpx;
+}
+
+.rc-canvas {
+  width: 680rpx;
+  height: 1161rpx;
+  border-radius: 48rpx;
+  box-shadow: 0 24rpx 60rpx rgba(31, 41, 55, 0.08);
+}

@@ -1,0 +1,126 @@
+<view class="page">
+  <!-- 未登录游客态 -->
+  <view class="card profile-card" wx:if="{{!profile}}">
+    <view class="profile-avatar guest">🤔</view>
+    <view class="profile-name">未登录游客</view>
+    <view class="profile-sub">登录后可展示头像昵称</view>
+    <button class="login-btn" bindtap="onLogin" hover-class="none">立即登录</button>
+  </view>
+
+  <!-- 已登录信息卡 -->
+  <view class="card profile-card" wx:else>
+    <image class="profile-avatar" src="{{profile.avatarUrl}}" mode="aspectFill" />
+    <view class="profile-name">{{profile.nickname}}</view>
+    <view class="profile-sub">{{loginDate}}</view>
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+
+  <!-- 统计卡 -->
+  <view class="card stats-card">
+    <view class="stat-item">
+      <view class="stat-num">{{stats.total}}</view>
+      <view class="stat-label">测试次数</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.kinds}}</view>
+      <view class="stat-label">测过种类</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.today}}</view>
+      <view class="stat-label">今日已测</view>
+    </view>
+  </view>
+
+  <!-- 测试记录 -->
+  <view class="card records-card">
+    <view class="card-title">
+      <text>📜 测试记录</text>
+      <text class="clear-btn" bindtap="onClearRecords">清空</text>
+    </view>
+    <view class="record-list" wx:if="{{records.length}}">
+      <view
+        class="record-item"
+        wx:for="{{records}}"
+        wx:key="ts"
+        data-record="{{item}}"
+        bindtap="onTapRecord"
+        hover-class="record-item-active"
+        hover-stay-time="150"
+      >
+        <view class="record-avatar" style="background: {{item.color}}">{{item.resultEmoji || item.testEmoji}}</view>
+        <view class="record-info">
+          <view class="record-title">{{item.testEmoji}} {{item.testTitle}}</view>
+          <view class="record-result">{{item.resultTitle}}</view>
+          <view class="record-time">{{item.timeText}}</view>
+        </view>
+        <view class="record-arrow"></view>
+      </view>
+    </view>
+    <view class="record-empty" wx:else>
+      <view class="record-empty-emoji">📭</view>
+      <view class="record-empty-text">还没有测试记录，快去测一测吧！</view>
+    </view>
+  </view>
+
+  <!-- 意见反馈（微信官方客服会话） -->
+  <button class="card feedback-card" open-type="contact" hover-class="card-active">
+    <view class="feedback-info">
+      <view class="feedback-title">💬 意见反馈</view>
+      <view class="feedback-sub">遇到问题或有建议？点这里联系客服</view>
+    </view>
+    <view class="record-arrow"></view>
+  </button>
+
+  <!-- 隐私政策 / 用户协议 -->
+  <view class="card legal-card">
+    <view class="legal-row">
+      <view class="legal-link" bindtap="onOpenPrivacy" hover-class="legal-link-active">《隐私政策》</view>
+      <view class="legal-sep">·</view>
+      <view class="legal-link" bindtap="onOpenAgreement" hover-class="legal-link-active">《用户协议》</view>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="card about-card">
+    <view class="about-text">🧠 脑洞测一测 · 纯属娱乐</view>
+    <view class="about-sub">测试数据仅存于本机，卸载即清空</view>
+  </view>
+
+  <view class="foot-space"></view>
+
+  <!-- 隐私授权弹窗（微信官方） -->
+  <privacy-popup />
+
+  <!-- 登录面板（头像昵称填写能力） -->
+  <view class="mask" wx:if="{{showLogin}}" bindtap="onCloseLogin">
+    <view class="login-panel" catchtap="noop">
+      <view class="panel-title">👤 登录</view>
+      <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <view class="avatar-circle">
+          <image wx:if="{{avatarUrl}}" class="avatar-preview" src="{{avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="avatar-placeholder">＋</view>
+        </view>
+      </button>
+      <view class="panel-label">点击选择头像</view>
+      <input
+        class="nick-input"
+        type="nickname"
+        placeholder="输入昵称"
+        value="{{nickname}}"
+        bindinput="onNickInput"
+      />
+      <button class="confirm-btn" bindtap="onConfirmLogin">登 录</button>
+    </view>
+  </view>
+
+  <!-- 协议弹窗 -->
+  <view class="mask" wx:if="{{showAgreement}}" bindtap="onCloseAgreement">
+    <view class="agreement-panel" catchtap="noop">
+      <view class="panel-title">{{agreementTitle}}</view>
+      <scroll-view class="agreement-scroll" scroll-y>
+        <view class="agreement-content">{{agreementContent}}</view>
+      </scroll-view>
+      <button class="confirm-btn" bindtap="onCloseAgreement">我知道了</button>
+    </view>
+  </view>
+</view>

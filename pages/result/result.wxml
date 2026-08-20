@@ -1,0 +1,194 @@
+<view class="page" wx:if="{{test}}">
+  <!-- ============ 结果卡片（low-poly） ============ -->
+  <view class="result-hero anim-pop">
+    <view class="hero-test">{{test.title}}</view>
+
+    <view class="hero-text">
+      <view class="hero-hint">{{pairOk ? '你们的配对结果是：' : '你的人格类型是：'}}</view>
+      <view class="hero-title">
+        <text class="hero-title-main">{{displayTitle.main}}</text>
+        <text wx:if="{{displayTitle.hasSub}}" class="hero-title-sub">{{displayTitle.sub}}</text>
+      </view>
+      <view class="hero-en" style="color: {{c.deep}}">{{result.en}}</view>
+    </view>
+
+    <view class="lp-char face-{{result.look.face || 'plain'}}" style="--lp-light: {{c.light}}; --lp-medium: {{c.medium}}; --lp-base: {{c.base}}; --lp-dark: {{c.dark}}; --lp-ink: {{c.ink}};">
+      <view class="lp-shadow"></view>
+      <view class="lp-body-l"></view>
+      <view class="lp-body-r"></view>
+      <view class="lp-neck"></view>
+      <view class="lp-head-tl"></view>
+      <view class="lp-head-tr"></view>
+      <view class="lp-head-front">
+        <view class="lp-eye lp-eye-l"></view>
+        <view class="lp-eye lp-eye-r"></view>
+        <view class="lp-mouth"></view>
+      </view>
+      <view wx:if="{{result.look.prop}}" class="lp-prop">{{result.look.prop}}</view>
+    </view>
+  </view>
+
+  <!-- ============ 描述 ============ -->
+  <view class="card result-card anim-slide-up">
+    <view class="result-desc">{{result.desc}}</view>
+    <view class="result-stats" wx:if="{{failStats}}">{{failStats}}</view>
+    <view class="disclaimer">{{test.disclaimer}}</view>
+  </view>
+
+  <!-- ============ 人格数据维度条（单人 / pairMiss 时展示） ============ -->
+  <view class="card dimension-card anim-slide-up" wx:if="{{showDimensions}}">
+    <view class="dimension-head">
+      <view class="dimension-title">🧬 我的人格数据</view>
+      <view class="dimension-sub">基于你的选择生成的多维画像</view>
+    </view>
+    <view class="dimension-list">
+      <view class="dimension-row" wx:for="{{dimensionBars}}" wx:key="name">
+        <view class="dimension-label">{{item.name}}</view>
+          <view class="dimension-bar">
+            <view class="dimension-track">
+              <view class="dimension-zero"></view>
+              <view class="dimension-fill {{item.value < 0 ? 'dimension-fill-neg' : ''}}" style="left: {{item.left}}; width: {{item.width}}; background: {{item.value < 0 ? c.dark : c.base}};"></view>
+            </view>
+          </view>
+        <view class="dimension-value">{{item.value > 0 ? '+' + item.value : item.value}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 全称号光谱（段位榜 / 12 档称号 / 关系档） ============ -->
+  <view class="card rank-card anim-slide-up" wx:if="{{bandList.length && !showDimensions}}">
+    <view class="rank-head">
+      <view class="rank-title">{{isSpeedTest ? '🏅 手速段位榜' : '🏅 全称号光谱'}}</view>
+      <view class="rank-sub">{{isSpeedTest ? '共 ' + bandTotal + ' 个段位，快看看你排第几' : '共 ' + bandTotal + ' 档称号，不分高下，看看哪个最像你'}}</view>
+    </view>
+
+    <!-- 你的段位定位 -->
+    <view class="rank-mine" style="background: {{c.light}}">
+      <block wx:if="{{!isMissResult && currentBand}}">
+        <view class="rank-mine-emoji">{{currentBand.emoji}}</view>
+        <view class="rank-mine-info">
+          <view class="rank-mine-name">{{currentBand.name}}</view>
+          <view class="rank-mine-meta">
+            <text wx:if="{{avgMs > 0}}">平均手速 {{avgMs}}ms · </text>
+            <text>{{isSpeedTest ? '段位第 ' + bandRank + '/' + bandTotal + ' 名' : '第 ' + bandRank + '/' + bandTotal + ' 个称号'}}</text>
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="rank-mine-emoji">{{result.emoji}}</view>
+        <view class="rank-mine-info">
+          <view class="rank-mine-name">{{result.title}}</view>
+          <view class="rank-mine-meta">{{rankNote}}</view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 速度刻度尺（仅抢红包） -->
+    <view class="ruler" wx:if="{{rulerVisible}}">
+      <view class="ruler-track">
+        <view class="ruler-fill" style="width: {{rulerPos}}%; background: {{c.base}}"></view>
+        <view class="ruler-marker" style="left: {{rulerPos}}%">
+          <view class="ruler-bubble" style="background: {{c.base}}">{{currentBand.emoji}}</view>
+        </view>
+      </view>
+      <view class="ruler-labels">
+        <text>200ms 神速</text>
+        <text>1200ms 龟速</text>
+      </view>
+    </view>
+
+    <!-- 全部称号一览 -->
+    <view class="band-list">
+      <view
+        class="band-row {{item.isCurrent ? 'band-row-on' : ''}}"
+        wx:for="{{bandList}}"
+        wx:key="key"
+        style="{{item.isCurrent ? 'background: ' + c.light : ''}}"
+      >
+        <text class="band-rank">{{item.rank}}</text>
+        <text class="band-emoji">{{item.emoji}}</text>
+        <text class="band-name">{{item.name}}</text>
+        <view wx:if="{{item.isCurrent}}" class="band-tag" style="background: {{c.base}}; color: {{c.ink}}">我的</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 双人：发起方 → 配对码 ============ -->
+  <view class="card pair-card anim-slide-up" wx:if="{{test.type === 'double' && mode === 'a'}}">
+    <view class="pair-label">你的配对码</view>
+    <view class="pair-code-big">{{pairId}}</view>
+    <view class="pair-tip">把配对码发给好友，ta 在测试中输入即可完成配对</view>
+    <view class="pair-actions">
+      <button class="btn-ghost small" hover-class="btn-press" bindtap="onCopyPair">复制配对码</button>
+      <button class="btn-primary small" hover-class="btn-press" open-type="share">邀请好友配对 🔗</button>
+    </view>
+    <view class="pair-share-hint">分享已自动带入配对码，好友点击即可直接配对</view>
+  </view>
+
+  <!-- ============ 双人：配对方 ============ -->
+  <view class="card pair-card anim-slide-up" wx:elif="{{test.type === 'double' && mode === 'b'}}">
+    <block wx:if="{{!pairMiss}}">
+      <!-- 双方头像 + 匹配度 -->
+      <view class="duo-row" wx:if="{{partner}}">
+        <view class="duo-side">
+          <image class="duo-avatar" src="{{partner.myAvatar || '/images/logo-home.png'}}" mode="aspectFill" />
+          <text class="duo-name">{{partner.myNick || '我'}}</text>
+        </view>
+        <view class="duo-mid">
+          <view class="duo-heart">💘</view>
+        </view>
+        <view class="duo-side">
+          <image class="duo-avatar" src="{{partner.friendAvatar || '/images/logo-home.png'}}" mode="aspectFill" />
+          <text class="duo-name">{{partner.friendNick || '好友'}}</text>
+        </view>
+      </view>
+      <view class="compat-wrap">
+        <view class="compat-ring" style="background: {{c.base}}">
+          <text class="compat-num">{{compat != null ? compat : 0}}</text>
+          <text class="compat-percent">%</text>
+        </view>
+        <view class="compat-label">你们的配对结果</view>
+      </view>
+      <view class="pair-tip duo-ok">🎉 配对成功！你们是「{{result.title}}」</view>
+    </block>
+    <block wx:else>
+      <view class="pair-label">没有找到配对数据</view>
+      <view class="pair-tip">
+        配对码 {{pairId}} 的数据不在本机。跨设备配对将在云开发上线后支持；目前请让好友在<text class="tip-strong">同一台手机</text>上完成测试，或重新输入配对码。
+      </view>
+      <view class="pair-link" bindtap="onInputPair">重新输入配对码 ›</view>
+    </block>
+  </view>
+
+  <!-- ============ 深度解读 ============ -->
+  <view class="card deep-card anim-slide-up" wx:if="{{deepText}}">
+    <view class="deep-title">深度解读</view>
+    <block wx:if="{{unlocked}}">
+      <view class="deep-body">{{deepText}}</view>
+    </block>
+    <block wx:else>
+      <view class="deep-lock">
+        <view class="deep-lock-text">解锁专属解读，看看你的隐藏设定</view>
+        <button class="btn-primary small" hover-class="btn-press" bindtap="onUnlock">看广告解锁深度解读</button>
+      </view>
+    </block>
+  </view>
+
+  <!-- ============ 分享海报 ============ -->
+  <result-canvas id="poster" test="{{test}}" result="{{result}}" footer="{{posterFooter}}" headline="{{pairOk ? '你们的配对结果是' : '你的人格类型是'}}" partner="{{partner}}" />
+
+  <!-- ============ 操作区（紧凑混合布局） ============ -->
+  <view class="page-actions">
+    <button class="btn-primary action-primary" hover-class="btn-press" bindtap="onSavePoster">
+      <text class="action-icon">💾</text>保存海报到相册
+    </button>
+    <view class="action-hint">保存后可发朋友圈 / 分享给好友</view>
+
+    <view class="action-row">
+      <button class="btn-ghost action-half" hover-class="btn-press" open-type="share">分享给好友</button>
+      <button class="btn-ghost action-half" hover-class="btn-press" bindtap="onRetry">重新测一次</button>
+    </view>
+
+    <view class="action-link" hover-class="link-press" bindtap="onBackHome">返回首页</view>
+  </view>
+</view>

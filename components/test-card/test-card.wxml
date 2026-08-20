@@ -1,0 +1,12 @@
+<view class="tcard {{item.soon ? 'tcard-soon' : ''}} {{tilt}}" hover-class="card-press" bindtap="onTap">
+  <!-- emoji 马卡龙插画块 -->
+  <view class="tcard-emoji" style="background: {{item.color}}">{{item.emoji}}</view>
+  <view class="tcard-title">{{item.title}}</view>
+  <view class="tcard-desc">{{item.desc}}</view>
+  <view class="tcard-tags">
+    <text class="tcard-tag tag-hot" wx:if="{{item.hot}}">🔥 热门</text>
+    <text class="tcard-tag tag-double" wx:if="{{item.type === 'double'}}">👥 双人</text>
+    <text class="tcard-tag tag-cat" wx:if="{{item.category && !item.soon}}">{{item.category}}</text>
+    <text class="tcard-tag tag-soon" wx:if="{{item.soon}}">⏳ 敬请期待</text>
+  </view>
+</view>

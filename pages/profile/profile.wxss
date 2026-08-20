@@ -1,0 +1,438 @@
+/* 「我的」页：手绘奶油风，与全站一致 */
+.page {
+  padding: 24rpx 24rpx 0;
+}
+
+.card {
+  background: #FFFFFF;
+  border: 6rpx solid #3B3B3B;
+  border-radius: 40rpx;
+  padding: 36rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 6rpx 0 rgba(59, 59, 59, 0.06);
+}
+
+/* ---------- 信息卡 ---------- */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 36rpx;
+}
+
+.profile-avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 6rpx solid #3B3B3B;
+  background: #F2D7DE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64rpx;
+  overflow: hidden;
+}
+
+.profile-name {
+  margin-top: 20rpx;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #3B3B3B;
+}
+
+.profile-sub {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8A8A8A;
+}
+
+/* 重置微信 button 默认样式 */
+button.login-btn {
+  margin-top: 36rpx;
+  background: #F7D96B !important;
+  color: #3B3B3B !important;
+  border: 4rpx solid #3B3B3B !important;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  padding: 0 64rpx;
+  line-height: 78rpx;
+  box-shadow: 0 6rpx 0 rgba(59, 59, 59, 0.15);
+}
+
+button.login-btn::after {
+  border: none;
+}
+
+.logout-btn {
+  margin-top: 28rpx;
+  background: #FFFFFF;
+  border: 4rpx solid #3B3B3B;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  color: #E06C75;
+  padding: 0 40rpx;
+  line-height: 64rpx;
+}
+
+/* ---------- 统计卡 ---------- */
+.stats-card {
+  display: flex;
+  padding: 28rpx 0;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.stat-item + .stat-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14rpx;
+  bottom: 14rpx;
+  width: 3rpx;
+  background: #EFEFEF;
+  border-radius: 2rpx;
+}
+
+.stat-num {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #3B3B3B;
+  line-height: 1.1;
+}
+
+.stat-label {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #8A8A8A;
+}
+
+/* ---------- 记录卡 ---------- */
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #3B3B3B;
+  margin-bottom: 16rpx;
+}
+
+.clear-btn {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #E06C75;
+  background: rgba(224, 108, 117, 0.10);
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+  border-top: 3rpx dashed #EFEFEF;
+  transition: background 0.15s ease;
+}
+
+.record-item:active,
+.record-item-active {
+  background: rgba(247, 217, 107, 0.18);
+}
+
+.record-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  border: 4rpx solid #3B3B3B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  flex-shrink: 0;
+  box-shadow: 2rpx 4rpx 0 rgba(59, 59, 59, 0.08);
+}
+
+.record-info {
+  flex: 1;
+  margin-left: 22rpx;
+  min-width: 0;
+}
+
+.record-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #3B3B3B;
+}
+
+.record-result {
+  font-size: 24rpx;
+  color: #6B6B6B;
+  margin-top: 6rpx;
+}
+
+.record-time {
+  font-size: 20rpx;
+  color: #B5B5B5;
+  margin-top: 4rpx;
+}
+
+.record-arrow {
+  width: 14rpx;
+  height: 14rpx;
+  border-top: 4rpx solid #C8C8C8;
+  border-right: 4rpx solid #C8C8C8;
+  transform: rotate(45deg);
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.record-empty {
+  text-align: center;
+  padding: 60rpx 0 30rpx;
+}
+
+.record-empty-emoji {
+  font-size: 72rpx;
+}
+
+.record-empty-text {
+  margin-top: 12rpx;
+  color: #8A8A8A;
+  font-size: 24rpx;
+}
+
+/* ---------- 隐私政策 / 用户协议 ---------- */
+.legal-card {
+  padding: 20rpx 36rpx;
+}
+
+.legal-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.legal-link {
+  font-size: 24rpx;
+  color: #8A8A8A;
+}
+
+.legal-link-active {
+  color: #3B3B3B;
+}
+
+.legal-sep {
+  margin: 0 18rpx;
+  font-size: 24rpx;
+  color: #C8C8C8;
+}
+
+/* ---------- 协议弹窗 ---------- */
+.agreement-panel {
+  width: 560rpx;
+  max-height: 70vh;
+  background: #FFFFFF;
+  border: 6rpx solid #3B3B3B;
+  border-radius: 40rpx;
+  padding: 36rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.agreement-scroll {
+  width: 100%;
+  max-height: 46vh;
+  box-sizing: border-box;
+}
+
+.agreement-content {
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #555555;
+  white-space: pre-wrap;
+  word-break: break-all;
+  padding: 0 4rpx;
+}
+
+/* ---------- 关于 ---------- */
+.about-card {
+  text-align: center;
+  padding: 28rpx;
+}
+
+.about-text {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #3B3B3B;
+}
+
+.about-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #B5B5B5;
+}
+
+.foot-space {
+  height: 200rpx;
+}
+
+/* ---------- 登录面板 ---------- */
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(59, 59, 59, 0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-panel {
+  width: 560rpx;
+  background: #FFFFFF;
+  border: 6rpx solid #3B3B3B;
+  border-radius: 40rpx;
+  padding: 44rpx 36rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.panel-title {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #3B3B3B;
+  margin-bottom: 28rpx;
+}
+
+.avatar-picker {
+  width: 140rpx;
+  height: 140rpx;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 微信 button 默认样式会撑成椭圆，圆形交给内部 .avatar-circle 实现 */
+}
+
+.avatar-picker::after {
+  border: none;
+  background: transparent;
+}
+
+.avatar-circle {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 4rpx solid #3B3B3B;
+  background: #F2D7DE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.avatar-preview {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.avatar-placeholder {
+  font-size: 56rpx;
+  color: #8A8A8A;
+  line-height: 1;
+}
+
+.panel-label {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #8A8A8A;
+}
+
+.nick-input {
+  margin-top: 24rpx;
+  width: 100%;
+  height: 88rpx;
+  border: 4rpx solid #3B3B3B;
+  border-radius: 20rpx;
+  text-align: center;
+  font-size: 30rpx;
+  background: #FFFFFF;
+}
+
+.confirm-btn {
+  margin-top: 28rpx;
+  width: 100%;
+  background: #F7D96B;
+  border: 4rpx solid #3B3B3B;
+  border-radius: 999rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #3B3B3B;
+  line-height: 84rpx;
+  box-shadow: 0 6rpx 0 rgba(59, 59, 59, 0.15);
+}
+
+/* ---------- 意见反馈（微信客服按钮 open-type="contact"） ---------- */
+/* 重置 button 默认样式，做成卡片外观 */
+button.feedback-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 32rpx 36rpx;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+  line-height: 1.4;
+  font-size: 28rpx;
+  font-weight: normal;
+  color: #3B3B3B;
+  background: #FFFFFF;
+  border: 6rpx solid #3B3B3B;
+  border-radius: 40rpx;
+  box-sizing: border-box;
+}
+
+button.feedback-card::after {
+  border: none;
+}
+
+.card-active {
+  background: rgba(247, 217, 107, 0.18);
+}
+
+.feedback-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.feedback-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #3B3B3B;
+}
+
+.feedback-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8A8A8A;
+}

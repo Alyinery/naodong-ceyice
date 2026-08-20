@@ -1,0 +1,3 @@
+<view class="rc-wrap">
+  <canvas type="2d" id="poster" class="rc-canvas" style="height:{{canvasHeight}}rpx"></canvas>
+</view>

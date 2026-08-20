@@ -1,0 +1,268 @@
+.page {
+  padding-bottom: 110rpx;
+}
+
+/* ============ 简介页 ============ */
+.intro-hero {
+  position: relative;
+  background: #FFFFFF;
+  border: 6rpx solid #3B3B3B;
+  border-radius: 48rpx;
+  height: 320rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-deco {
+  position: absolute;
+  font-size: 40rpx;
+}
+.intro-deco.deco-1 { top: 32rpx; right: 44rpx; }
+.intro-deco.deco-2 { top: 52rpx; left: 44rpx; font-size: 34rpx; }
+
+/* 彩色大圆徽章：马卡龙底 + 粗黑描边 */
+.intro-blob {
+  width: 224rpx;
+  height: 224rpx;
+  border-radius: 50%;
+  border: 8rpx solid #3B3B3B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-emoji {
+  font-size: 112rpx;
+}
+
+.intro-card {
+  margin-top: -44rpx;
+  position: relative;
+  text-align: center;
+  padding-top: 60rpx;
+}
+
+.intro-title {
+  font-size: 42rpx;
+  font-weight: 800;
+  color: #3B3B3B;
+  letter-spacing: 2rpx;
+}
+
+.intro-desc {
+  font-size: 27rpx;
+  color: #8A8A8A;
+  margin-top: 18rpx;
+  line-height: 1.7;
+}
+
+.intro-meta {
+  margin-top: 28rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.meta-chip {
+  border: 4rpx solid #3B3B3B;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  font-weight: 700;
+  color: #3B3B3B;
+  padding: 8rpx 26rpx;
+  margin-right: 16rpx;
+}
+
+.meta-chip:last-child {
+  margin-right: 0;
+}
+
+.chip-pink { background: #F2D7DE; }
+.chip-blue { background: #D9E4F2; }
+
+.intro-pair {
+  margin-top: 26rpx;
+  font-size: 28rpx;
+  color: #6E6E6E;
+  background: #FFFFFF;
+  border: 4rpx solid #3B3B3B;
+  border-radius: 26rpx;
+  padding: 22rpx;
+}
+
+.intro-pair-code {
+  color: #3B3B3B;
+  font-weight: 800;
+  letter-spacing: 6rpx;
+  background: #F7E9D2;
+  border: 4rpx solid #3B3B3B;
+  border-radius: 14rpx;
+  padding: 2rpx 12rpx;
+}
+
+.intro-btn {
+  margin-top: 44rpx;
+}
+
+/* 双人测试：输入好友配对码入口 */
+.pair-entry-link {
+  margin-top: 28rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #5F6672;
+  background: #F4F5F7;
+  border-radius: 999rpx;
+  padding: 14rpx 0;
+}
+
+/* 配对码输入 */
+.pair-input {
+  margin-top: 40rpx;
+  background: #FFFFFF;
+  border: 6rpx solid #3B3B3B;
+  border-radius: 28rpx;
+  height: 100rpx;
+  text-align: center;
+  font-size: 40rpx;
+  letter-spacing: 10rpx;
+  font-weight: 800;
+  color: #3B3B3B;
+}
+
+.pair-input-ph {
+  color: #C8C8C8;
+  letter-spacing: 2rpx;
+  font-weight: 400;
+}
+
+.pair-input-tip {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #8A8A8A;
+  text-align: center;
+}
+
+.pair-back {
+  margin-top: 30rpx;
+  color: #8A8A8A;
+  font-size: 26rpx;
+}
+
+/* ============ 答题页 ============ */
+.quiz-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.quiz-progress {
+  flex: 1;
+  height: 28rpx;
+  background: #FFFFFF;
+  border: 6rpx solid #3B3B3B;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+
+/* 进度条填充色由当前测试的马卡龙色决定（inline style） */
+.quiz-progress-bar {
+  height: 100%;
+  border-radius: 999rpx;
+  transition: width 0.25s ease;
+}
+
+.chip {
+  margin-left: 20rpx;
+  background: #FFFFFF;
+  border: 5rpx solid #3B3B3B;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #3B3B3B;
+  padding: 8rpx 24rpx;
+}
+
+.quiz-card {
+  padding-top: 48rpx;
+}
+
+.quiz-text {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #3B3B3B;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+}
+
+.quiz-hint {
+  font-size: 24rpx;
+  color: #3B3B3B;
+  background: #F7E9D2;
+  border: 4rpx dashed #3B3B3B;
+  border-radius: 22rpx;
+  padding: 16rpx 22rpx;
+  margin-bottom: 32rpx;
+}
+
+.option-list {
+  margin-top: 26rpx;
+}
+
+/* 抢红包计时区 */
+.tap-zone {
+  margin-top: 48rpx;
+  height: 360rpx;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #3B3B3B;
+  transition: all 0.15s ease;
+}
+
+.tap-press {
+  transform: scale(0.97);
+}
+
+.tap-waiting {
+  background: #FFFFFF;
+  border: 6rpx dashed #B5B5B5;
+}
+
+.tap-armed {
+  background: #F2D7DE;
+  border: 8rpx solid #3B3B3B;
+  animation: pulse-soft 0.5s infinite alternate;
+}
+
+.tap-result {
+  background: #D9ECE1;
+  border: 8rpx solid #3B3B3B;
+}
+
+/* 红包被抢光：灰色反馈 */
+.tap-gone {
+  background: #E8EAED;
+}
+
+.quiz-foot {
+  text-align: center;
+  color: #B5B5B5;
+  font-size: 22rpx;
+  margin-top: 40rpx;
+}
+
+.quiz-prev {
+  display: inline-block;
+  margin-bottom: 24rpx;
+  background: #FFFFFF;
+  border: 5rpx solid #3B3B3B;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #3B3B3B;
+  padding: 10rpx 46rpx;
+  line-height: 1.4;
+}

@@ -1,0 +1,113 @@
+/* =====================================================
+   脑洞测一测 · 全局设计系统
+   风格：松弛手绘简笔画 · 奶油治愈
+   干净白底 + 粗圆润黑描边 + 低饱和马卡龙纯色
+   无阴影 · 无渐变 · 大圆角 · 宽松留白
+   ===================================================== */
+
+/* ---------- 设计令牌 ---------- */
+page {
+  background: #FFFFFF;
+  color: #3B3B3B;
+  font-size: 28rpx;
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.page {
+  padding: 40rpx 36rpx 120rpx;
+}
+
+/* 手绘卡片：白底 + 粗黑描边 + 大圆角（无阴影） */
+.card {
+  background: #FFFFFF;
+  border: 6rpx solid #3B3B3B;
+  border-radius: 40rpx;
+  padding: 40rpx;
+}
+
+/* ---------- 按钮 ---------- */
+.btn-primary {
+  background: #3B3B3B;
+  color: #FFFFFF;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  border: none;
+  line-height: 2.6;
+  letter-spacing: 2rpx;
+}
+.btn-primary::after { border: none; }
+
+.btn-ghost {
+  background: #FFFFFF;
+  color: #3B3B3B;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  border: 6rpx solid #3B3B3B;
+  line-height: 2.35;
+}
+.btn-ghost::after { border: none; }
+
+.btn-primary.small,
+.btn-ghost.small {
+  font-size: 26rpx;
+  line-height: 2.2;
+  padding: 0 36rpx;
+  display: inline-block;
+  margin: 0;
+}
+
+/* 按压回弹（无阴影） */
+.btn-press,
+.card-press {
+  transform: scale(0.95);
+}
+
+/* 免责声明（合规必带） */
+.disclaimer {
+  color: #B5B5B5;
+  font-size: 22rpx;
+  text-align: center;
+  margin-top: 24rpx;
+}
+
+/* ---------- 全局动画（轻柔） ---------- */
+@keyframes floaty-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14rpx); }
+}
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-14rpx) scale(1.05); }
+  60% { transform: translateY(0) scale(0.97); }
+}
+@keyframes wiggle-soft {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes pop-soft {
+  0% { opacity: 0; transform: scale(0.85); }
+  70% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-up-soft {
+  0% { opacity: 0; transform: translateY(40rpx); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes marquee-soft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes pulse-soft {
+  from { transform: scale(1); }
+  to { transform: scale(1.03); }
+}
+
+.anim-floaty { animation: floaty-soft 4s ease-in-out infinite; }
+.anim-bounce { animation: bounce-soft 2.6s ease-in-out infinite; }
+.anim-wiggle { animation: wiggle-soft 2.2s ease-in-out infinite; }
+.anim-pop { animation: pop-soft 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.anim-slide-up { animation: slide-up-soft 0.45s ease both; }

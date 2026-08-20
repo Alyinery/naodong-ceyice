@@ -1,0 +1,99 @@
+<view class="page">
+  <!-- ============ Hero ============ -->
+  <view class="hero anim-pop">
+    <view class="hero-deco deco-1 anim-floaty">☁️</view>
+    <view class="hero-deco deco-2 anim-floaty">🌸</view>
+    <view class="hero-deco deco-3 anim-floaty">✨</view>
+
+    <view class="hero-emoji-wrap anim-bounce">
+      <image class="hero-logo" src="/images/logo-home.png" mode="aspectFit" lazy-load="false" />
+    </view>
+    <view class="hero-title">
+      <text>脑洞</text>
+      <view class="hero-title-accent anim-jiggle-group">
+        <text class="hero-title-char" style="animation-delay: 0ms">测</text>
+        <text class="hero-title-char" style="animation-delay: 120ms">一</text>
+        <text class="hero-title-char" style="animation-delay: 240ms">测</text>
+      </view>
+    </view>
+    <view class="hero-sub">离谱但快乐的 20+ 心理测试 🎀</view>
+
+    <view class="hero-badges">
+      <text class="hero-badge badge-pink">🔥 热门</text>
+      <text class="hero-badge badge-blue">✨ 每周上新</text>
+      <text class="hero-badge badge-mint">🎉 免费</text>
+    </view>
+
+    <view class="hero-search">
+      <text class="hero-search-icon">🔍</text>
+      <input
+        class="hero-search-input"
+        placeholder="搜一搜：周一、奶茶、红包…"
+        placeholder-class="hero-search-ph"
+        value="{{keyword}}"
+        bindinput="onSearch"
+        confirm-type="search"
+      />
+    </view>
+  </view>
+
+  <!-- ============ 跑马灯 ============ -->
+  <view class="ticker">
+    <view class="ticker-track">
+      <block wx:for="{{tickerList}}" wx:key="*this">
+        <text class="ticker-item">{{item}} ✦</text>
+      </block>
+      <block wx:for="{{tickerList}}" wx:key="*this">
+        <text class="ticker-item">{{item}} ✦</text>
+      </block>
+    </view>
+  </view>
+
+  <!-- ============ 分类 ============ -->
+  <scroll-view scroll-x class="cats" show-scrollbar="{{false}}">
+    <view
+      wx:for="{{categories}}"
+      wx:key="*this"
+      class="cat {{category === item ? 'cat-on' : ''}}"
+      data-c="{{item}}"
+      bindtap="onCategory"
+      hover-class="cat-press"
+    >{{item}}</view>
+  </scroll-view>
+
+  <!-- ============ 测试宫格 ============ -->
+  <view class="grid">
+    <view
+      wx:for="{{filtered}}"
+      wx:key="id"
+      class="grid-item anim-slide-up"
+      style="animation-delay: {{index * 70}}ms"
+    >
+      <test-card
+        item="{{item}}"
+        tilt="{{index % 2 === 0 ? 'tilt-l' : 'tilt-r'}}"
+        bindtap="onTapTest"
+      />
+    </view>
+  </view>
+
+  <view class="grid-empty" wx:if="{{filtered.length === 0}}">
+    <view class="grid-empty-emoji anim-bounce">🕵️</view>
+    <view class="grid-empty-text">没有找到相关测试，换个关键词试试</view>
+  </view>
+
+  <!-- ============ Banner 广告 ============ -->
+  <ad
+    wx:if="{{bannerUnit}}"
+    class="banner-ad"
+    unit-id="{{bannerUnit}}"
+    ad-type="banner"
+    binderror="onAdError"
+  ></ad>
+
+  <!-- ============ 底部 ============ -->
+  <view class="foot">
+    <view class="foot-disclaimer">纯属娱乐，结果无任何科学依据</view>
+    <view class="foot-sub">🧸 脑洞测一测 · 每周上新 ✦ 记得分享给朋友一起测</view>
+  </view>
+</view>

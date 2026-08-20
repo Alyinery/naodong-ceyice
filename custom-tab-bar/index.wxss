@@ -1,0 +1,70 @@
+/* 自定义 tabBar：悬浮胶囊式，与全站手绘奶油风一致 */
+.tab-bar-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 24rpx calc(24rpx + constant(safe-area-inset-bottom));
+  padding: 0 24rpx calc(24rpx + env(safe-area-inset-bottom));
+  background: transparent;
+  z-index: 999;
+  box-sizing: border-box;
+}
+
+.tab-bar {
+  height: 112rpx;
+  background: #FFFFFF;
+  border: 6rpx solid #3B3B3B;
+  border-radius: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 0 rgba(59, 59, 59, 0.10);
+}
+
+.tab-item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.tab-item:first-child::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 26rpx;
+  bottom: 26rpx;
+  width: 4rpx;
+  background: #EFEFEF;
+  border-radius: 2rpx;
+}
+
+.tab-icon {
+  width: 46rpx;
+  height: 46rpx;
+  display: block;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.tab-text {
+  font-size: 22rpx;
+  color: #B5B5B5;
+  margin-top: 6rpx;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+/* 选中态：图标去灰、文字加粗，无黄色底盘 */
+.tab-item.active .tab-icon {
+  opacity: 1;
+}
+
+.tab-item.active .tab-text {
+  color: #3B3B3B;
+  font-weight: 800;
+}

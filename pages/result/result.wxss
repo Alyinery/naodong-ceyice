@@ -1,0 +1,788 @@
+.page {
+  padding-bottom: 80rpx;
+}
+
+/* ============ 结果头部卡片（low-poly 干净风） ============ */
+.result-hero {
+  background: #FFFFFF;
+  border-radius: 48rpx;
+  padding: 56rpx 32rpx 44rpx;
+  text-align: center;
+  box-shadow: 0 24rpx 60rpx rgba(31, 41, 55, 0.08);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 28rpx 0 36rpx;
+}
+
+.hero-hint {
+  width: 100%;
+  text-align: center;
+  font-size: 26rpx;
+  color: #9AA1A8;
+  letter-spacing: 2rpx;
+}
+
+.hero-title {
+  width: 100%;
+  margin-top: 16rpx;
+  text-align: center;
+  line-height: 1.25;
+  color: #20252A;
+}
+
+.hero-title-main {
+  display: block;
+  font-size: 56rpx;
+  font-weight: 800;
+}
+
+.hero-title-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #5F6672;
+}
+
+.hero-en {
+  width: 100%;
+  margin-top: 12rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 700;
+  letter-spacing: 8rpx;
+  text-transform: uppercase;
+}
+
+.hero-test {
+  display: inline-block;
+  font-size: 22rpx;
+  color: #9AA1A8;
+  padding: 10rpx 28rpx;
+  border-radius: 999rpx;
+  background: #F4F5F7;
+}
+
+/* ============ 低多边形折纸人物 ============ */
+.lp-char {
+  position: relative;
+  z-index: 1;
+  width: 240rpx;
+  height: 260rpx;
+  margin: 8rpx auto 0;
+}
+
+.lp-shadow {
+  position: absolute;
+  left: 80rpx;
+  top: 240rpx;
+  width: 80rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #E7EBEF;
+}
+
+.lp-body-l {
+  position: absolute;
+  left: 40rpx;
+  top: 196rpx;
+  width: 80rpx;
+  height: 40rpx;
+  background: var(--lp-base);
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 45% 100%);
+}
+
+.lp-body-r {
+  position: absolute;
+  left: 120rpx;
+  top: 196rpx;
+  width: 80rpx;
+  height: 40rpx;
+  background: var(--lp-dark);
+  clip-path: polygon(0% 0%, 100% 0%, 55% 100%, 0% 100%);
+}
+
+.lp-neck {
+  position: absolute;
+  left: 100rpx;
+  top: 176rpx;
+  width: 40rpx;
+  height: 20rpx;
+  background: var(--lp-dark);
+}
+
+.lp-head-tl {
+  position: absolute;
+  left: 50rpx;
+  top: 8rpx;
+  width: 140rpx;
+  height: 28rpx;
+  background: var(--lp-light);
+  clip-path: polygon(0% 100%, 15.71% 0%, 84.29% 0%);
+}
+
+.lp-head-tr {
+  position: absolute;
+  left: 50rpx;
+  top: 8rpx;
+  width: 140rpx;
+  height: 28rpx;
+  background: var(--lp-medium);
+  clip-path: polygon(0% 100%, 84.29% 0%, 100% 100%);
+}
+
+.lp-head-front {
+  position: absolute;
+  left: 50rpx;
+  top: 36rpx;
+  width: 140rpx;
+  height: 140rpx;
+  background: var(--lp-base);
+}
+
+/* 头部折痕：中间竖线 + 左侧立体阴影 */
+.lp-head-front::before {
+  content: '';
+  position: absolute;
+  left: 68rpx;
+  top: 0;
+  width: 4rpx;
+  height: 140rpx;
+  background: var(--lp-dark);
+  opacity: 0.14;
+}
+
+.lp-eye {
+  position: absolute;
+  width: 20rpx;
+  height: 24rpx;
+  border-radius: 5rpx;
+  background: var(--lp-ink);
+}
+.lp-eye-l { left: 41rpx; top: 46rpx; }
+.lp-eye-r { left: 79rpx; top: 46rpx; }
+
+.lp-mouth {
+  position: absolute;
+  left: 52rpx;
+  top: 98rpx;
+  width: 36rpx;
+  height: 10rpx;
+  border-radius: 5rpx;
+  background: var(--lp-ink);
+}
+
+/* ============ 折纸人专属表情（data/looks.js 的 face） ============ */
+/* 困倦 zzz：眯眼 + 小圆嘴 */
+.lp-char.face-zzz .lp-eye { height: 8rpx; top: 52rpx; border-radius: 4rpx; }
+.lp-char.face-zzz .lp-mouth { width: 16rpx; height: 16rpx; border-radius: 50%; left: 62rpx; top: 96rpx; }
+
+/* 开心 happy：弯眼 + 张嘴笑 */
+.lp-char.face-happy .lp-eye { height: 12rpx; border-radius: 10rpx 10rpx 0 0; top: 50rpx; }
+.lp-char.face-happy .lp-mouth { width: 28rpx; height: 16rpx; border-radius: 0 0 28rpx 28rpx; left: 56rpx; top: 96rpx; }
+
+/* 星星眼 star：旋转方片 + 小笑嘴 */
+.lp-char.face-star .lp-eye { width: 16rpx; height: 16rpx; border-radius: 3rpx; top: 48rpx; transform: rotate(45deg); }
+.lp-char.face-star .lp-eye-l { left: 40rpx; }
+.lp-char.face-star .lp-eye-r { left: 78rpx; }
+.lp-char.face-star .lp-mouth { width: 24rpx; height: 12rpx; border-radius: 0 0 24rpx 24rpx; left: 58rpx; top: 98rpx; }
+
+/* 震惊 shock：圆眼 + O 嘴 */
+.lp-char.face-shock .lp-eye { width: 18rpx; height: 18rpx; border-radius: 50%; top: 47rpx; }
+.lp-char.face-shock .lp-mouth { width: 26rpx; height: 26rpx; border-radius: 50%; left: 57rpx; top: 92rpx; }
+
+/* 无语 flat：粗斜眼 + 撇嘴 */
+.lp-char.face-flat .lp-eye { width: 26rpx; height: 9rpx; border-radius: 4rpx; top: 53rpx; }
+.lp-char.face-flat .lp-eye-l { transform: rotate(30deg); left: 39rpx; }
+.lp-char.face-flat .lp-eye-r { transform: rotate(-30deg); left: 77rpx; }
+.lp-char.face-flat .lp-mouth { width: 30rpx; height: 10rpx; border-radius: 5rpx; transform: rotate(18deg); left: 55rpx; top: 100rpx; }
+
+/* 黑眼圈 dark：眼下方深色眼袋（box-shadow 模拟） */
+.lp-char.face-dark .lp-eye { box-shadow: 0 14rpx 0 -2rpx rgba(74, 58, 58, 0.25); }
+
+/* 墨镜 cool：一条墨镜带盖住双眼 */
+.lp-char.face-cool .lp-eye { opacity: 0; }
+.lp-char.face-cool .lp-head-front::after {
+  content: '';
+  position: absolute;
+  left: 24rpx;
+  top: 46rpx;
+  width: 92rpx;
+  height: 22rpx;
+  border-radius: 11rpx;
+  background: var(--lp-ink);
+}
+.lp-char.face-cool .lp-mouth { width: 20rpx; transform: rotate(-6deg); left: 60rpx; }
+
+/* 哭 cry：眼下方泪滴 + 开口哭嘴 */
+.lp-char.face-cry .lp-eye { box-shadow: 3rpx 14rpx 0 0 rgba(126, 166, 216, 0.85); }
+.lp-char.face-cry .lp-mouth { width: 20rpx; height: 18rpx; border-radius: 6rpx; left: 60rpx; top: 93rpx; }
+
+/* ============ 专属道具徽章（looks.js 的 prop，白底圆 + 描边） ============ */
+.lp-prop {
+  position: absolute;
+  right: -10rpx;
+  top: -8rpx;
+  z-index: 3;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3rpx solid #20252A;
+  box-shadow: 0 8rpx 16rpx rgba(31, 41, 55, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+/* ============ 卡片（覆盖全局手绘描边 → 干净软阴影） ============ */
+.card {
+  background: #FFFFFF;
+  border: none;
+  border-radius: 40rpx;
+  padding: 40rpx;
+  box-shadow: 0 16rpx 44rpx rgba(31, 41, 55, 0.06);
+}
+
+.result-card {
+  margin-top: 28rpx;
+}
+
+.result-desc {
+  font-size: 29rpx;
+  color: #5F6672;
+  line-height: 1.8;
+}
+
+/* 轮次分布明细（抢红包失误统计） */
+.result-stats {
+  margin-top: 20rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 20rpx;
+  background: #F7F8FA;
+  font-size: 25rpx;
+  color: #3A4149;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+/* ============ 人格数据维度条 ============ */
+.dimension-card {
+  margin-top: 28rpx;
+}
+
+.dimension-head {
+  margin-bottom: 28rpx;
+}
+
+.dimension-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #20252A;
+}
+
+.dimension-sub {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #8A9199;
+}
+
+.dimension-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.dimension-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.dimension-label {
+  width: 96rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #3A4149;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.dimension-bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.dimension-track {
+  position: relative;
+  height: 16rpx;
+  border-radius: 999rpx;
+  background: #F0F2F4;
+  overflow: hidden;
+}
+
+.dimension-zero {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4rpx;
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.dimension-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999rpx;
+  z-index: 1;
+  transition: width 0.4s ease;
+}
+
+.dimension-fill-neg {
+  opacity: 0.85;
+}
+
+.dimension-value {
+  width: 80rpx;
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #20252A;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ============ 手速段位榜（抢红包） ============ */
+.rank-card {
+  margin-top: 28rpx;
+}
+
+.rank-head {
+  margin-bottom: 24rpx;
+}
+
+.rank-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #20252A;
+}
+
+.rank-sub {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #8A9199;
+}
+
+.rank-mine {
+  display: flex;
+  align-items: center;
+  border-radius: 28rpx;
+  padding: 24rpx 28rpx;
+}
+
+.rank-mine-emoji {
+  font-size: 56rpx;
+  margin-right: 24rpx;
+}
+
+.rank-mine-info {
+  flex: 1;
+}
+
+.rank-mine-name {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #20252A;
+}
+
+.rank-mine-meta {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #5F6672;
+}
+
+/* 速度刻度尺：左快(200ms) → 右慢(1200ms) */
+.ruler {
+  margin-top: 40rpx;
+  padding: 0 8rpx;
+}
+
+.ruler-track {
+  position: relative;
+  height: 16rpx;
+  border-radius: 999rpx;
+  background: #F0F2F4;
+}
+
+.ruler-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999rpx;
+  opacity: 0.85;
+}
+
+.ruler-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ruler-bubble {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  box-shadow: 0 6rpx 16rpx rgba(31, 41, 55, 0.16);
+  border: 4rpx solid #FFFFFF;
+}
+
+.ruler-labels {
+  margin-top: 18rpx;
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: #9AA1A8;
+}
+
+/* 全部称号一览 */
+.band-list {
+  margin-top: 28rpx;
+  border-top: 2rpx solid #F0F2F4;
+  padding-top: 8rpx;
+}
+
+.band-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+}
+
+.band-rank {
+  width: 48rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #B5BCC4;
+}
+
+.band-emoji {
+  width: 52rpx;
+  font-size: 30rpx;
+}
+
+.band-name {
+  flex: 1;
+  font-weight: 600;
+  color: #3A4149;
+}
+
+.band-range {
+  font-size: 22rpx;
+  color: #9AA1A8;
+}
+
+.band-row-on .band-name {
+  font-weight: 800;
+  color: #20252A;
+}
+
+.band-tag {
+  margin-left: 12rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+}
+
+/* ============ 双人配对卡 ============ */
+.pair-card {
+  margin-top: 28rpx;
+  text-align: center;
+}
+
+.pair-label {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #20252A;
+}
+
+.pair-code-big {
+  font-size: 64rpx;
+  font-weight: 800;
+  letter-spacing: 14rpx;
+  color: #20252A;
+  margin: 28rpx 0;
+  background: #F4F5F7;
+  border-radius: 32rpx;
+  padding: 26rpx 0;
+}
+
+.pair-tip {
+  font-size: 24rpx;
+  color: #8A9199;
+  line-height: 1.7;
+  margin-top: 12rpx;
+}
+
+.tip-strong {
+  font-weight: 700;
+  color: #20252A;
+  background: #EEF0F3;
+  border-radius: 8rpx;
+  padding: 0 6rpx;
+}
+
+.pair-actions {
+  margin-top: 32rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.pair-actions .btn-primary {
+  margin-right: 20rpx;
+}
+
+.pair-link {
+  margin-top: 28rpx;
+  font-size: 26rpx;
+  color: #5F6672;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6rpx;
+}
+
+/* 配对卡分享提示 */
+.pair-share-hint {
+  margin-top: 20rpx;
+  font-size: 22rpx;
+  color: #B5BCC4;
+}
+
+/* ============ 双人：双方头像 ============ */
+.duo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36rpx;
+  margin-bottom: 34rpx;
+}
+
+.duo-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150rpx;
+}
+
+.duo-avatar {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 50%;
+  border: 6rpx solid #3B3B3B;
+  background: #F4F5F7;
+}
+
+.duo-name {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #3B3B3B;
+  max-width: 150rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.duo-mid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.duo-heart {
+  font-size: 56rpx;
+  animation: duo-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes duo-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+.duo-ok {
+  text-align: center;
+  margin-top: 18rpx;
+}
+
+/* ============ 匹配度 ============ */
+.compat-wrap {
+  text-align: center;
+}
+
+.compat-ring {
+  width: 224rpx;
+  height: 224rpx;
+  border-radius: 50%;
+  margin: 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 66rpx;
+  box-sizing: border-box;
+}
+
+.compat-num {
+  font-size: 68rpx;
+  font-weight: 800;
+  color: #20252A;
+}
+
+.compat-percent {
+  font-size: 28rpx;
+  color: #5F6672;
+  margin-left: 4rpx;
+}
+
+.compat-label {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #20252A;
+  margin-top: 28rpx;
+}
+
+/* ============ 深度解读 ============ */
+.deep-card {
+  margin-top: 28rpx;
+}
+
+.deep-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #20252A;
+  margin-bottom: 20rpx;
+}
+
+.deep-body {
+  font-size: 28rpx;
+  color: #5F6672;
+  line-height: 1.8;
+  background: #F4F5F7;
+  border-radius: 28rpx;
+  padding: 28rpx;
+}
+
+.deep-lock {
+  text-align: center;
+  border-radius: 28rpx;
+  padding: 44rpx 24rpx;
+  background: #FAFBFC;
+}
+
+.deep-lock-text {
+  font-size: 26rpx;
+  color: #8A9199;
+  margin-bottom: 28rpx;
+}
+
+/* ============ 按钮（覆盖全局手绘描边 → 干净圆角） ============ */
+.btn-primary {
+  background: #20252A;
+  color: #FFFFFF;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  border: none;
+  line-height: 2.6;
+  letter-spacing: 2rpx;
+}
+.btn-primary::after { border: none; }
+
+.btn-ghost {
+  background: #FFFFFF;
+  color: #20252A;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  border: 2rpx solid #E4E7EA;
+  line-height: 2.35;
+}
+.btn-ghost::after { border: none; }
+
+.btn-primary.small,
+.btn-ghost.small {
+  font-size: 26rpx;
+  line-height: 2.2;
+  padding: 0 36rpx;
+  display: inline-block;
+  margin: 0;
+}
+
+/* ============ 操作区（紧凑混合布局） ============ */
+.page-actions {
+  margin-top: 44rpx;
+  padding: 0 8rpx;
+}
+
+.action-primary {
+  width: 100%;
+  margin: 0;
+  line-height: 2.75;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon {
+  margin-right: 10rpx;
+  font-size: 32rpx;
+}
+
+.action-hint {
+  text-align: center;
+  margin-top: 16rpx;
+  margin-bottom: 28rpx;
+  font-size: 22rpx;
+  color: #B5BCC4;
+}
+
+.action-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-half {
+  flex: 1;
+  margin: 0;
+  line-height: 2.6;
+  font-size: 28rpx;
+}
+
+.action-link {
+  margin-top: 30rpx;
+  text-align: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #8A9199;
+  letter-spacing: 2rpx;
+}
+
+.link-press {
+  opacity: 0.6;
+}

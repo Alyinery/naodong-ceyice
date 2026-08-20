@@ -1,0 +1,49 @@
+.option {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 6rpx solid #3B3B3B;
+  border-radius: 32rpx;
+  padding: 28rpx 26rpx;
+  margin-bottom: 28rpx;
+  transition: transform 0.12s ease;
+}
+
+.option-press {
+  transform: scale(0.97);
+}
+
+.option-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 马卡龙字母徽章 + 粗黑描边 */
+.option-badge {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  border: 5rpx solid #3B3B3B;
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #3B3B3B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+
+.option-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #3B3B3B;
+  line-height: 1.55;
+}
+
+.option-arrow {
+  color: #B5B5B5;
+  font-size: 40rpx;
+  margin-left: 12rpx;
+  font-weight: 700;
+}

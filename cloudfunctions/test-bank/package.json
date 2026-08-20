@@ -1,0 +1,9 @@
+{
+  "name": "test-bank",
+  "version": "1.0.0",
+  "description": "题库云同步：seed 将题库写入云 tests 集合，get 供前端拉取权威题库",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

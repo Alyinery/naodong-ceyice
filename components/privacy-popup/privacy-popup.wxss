@@ -1,0 +1,71 @@
+/* 隐私授权弹窗：手绘奶油风，与全站一致 */
+.privacy-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(59, 59, 59, 0.45);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.privacy-panel {
+  width: 560rpx;
+  background: #FFFFFF;
+  border: 6rpx solid #3B3B3B;
+  border-radius: 40rpx;
+  padding: 40rpx 36rpx;
+  box-sizing: border-box;
+  box-shadow: 0 8rpx 0 rgba(59, 59, 59, 0.10);
+}
+
+.privacy-title {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #3B3B3B;
+  text-align: center;
+}
+
+.privacy-desc {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #6B6B6B;
+}
+
+.privacy-btns {
+  margin-top: 32rpx;
+  display: flex;
+}
+
+.privacy-btn {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 700;
+  border-radius: 999rpx;
+  line-height: 76rpx;
+  padding: 0;
+  border: 4rpx solid #3B3B3B;
+  margin: 0;
+}
+
+.privacy-btn + .privacy-btn {
+  margin-left: 20rpx;
+}
+
+.privacy-btn::after {
+  border: none;
+}
+
+.privacy-btn.cancel {
+  background: #FFFFFF;
+  color: #8A8A8A;
+}
+
+.privacy-btn.ok {
+  background: #F7D96B;
+  color: #3B3B3B;
+}

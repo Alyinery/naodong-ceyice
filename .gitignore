@@ -1,0 +1,11 @@
+node_modules/
+miniprogram_npm/
+project.private.config.json
+.DS_Store
+*.log
+
+# 本地开发
+.workbuddy/
+
+# 云函数依赖
+cloudfunctions/*/node_modules/

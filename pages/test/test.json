@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "测试中…",
+  "usingComponents": {
+    "option-item": "/components/option-item/option-item"
+  }
+}

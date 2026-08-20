@@ -1,0 +1,9 @@
+{
+  "name": "pair",
+  "version": "1.0.0",
+  "description": "双人配对云函数：配对码生成/校验/完成",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

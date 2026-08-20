@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "测试结果",
+  "usingComponents": {
+    "result-canvas": "/components/result-canvas/result-canvas"
+  }
+}
