@@ -28,7 +28,7 @@
   "compileType": "miniprogram",
   "cloudfunctionRoot": "cloudfunctions/",
   "libVersion": "3.5.7",
-  "appid": "wxdcec68aeb61ecd9b",
+  "appid": "touristappid",
   "projectname": "brain-test-miniapp",
   "condition": {},
   "editorSetting": {
